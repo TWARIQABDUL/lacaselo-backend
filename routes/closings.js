@@ -103,10 +103,12 @@ router.get("/", verifyToken, async (req, res) => {
       }
     }
 
-    // Staff must not see what admin recorded as received
+    // Only admins and closing submitters (bar man / manager) can see received_amount
     if (!isAdminRole(req.user.role)) {
       rows.forEach((r) => {
-        delete r.received_amount;
+        if (!SUBMIT_ROLES.includes(req.user.role)) {
+          delete r.received_amount;
+        }
         delete r.received_by;
         delete r.received_at;
       });
