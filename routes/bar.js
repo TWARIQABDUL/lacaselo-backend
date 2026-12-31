@@ -371,7 +371,7 @@ router.put("/edit-requests/:id/approve", verifyToken, allowRoles("SUPER_ADMIN", 
   const { id } = req.params;
   try {
     await ensureBarSchema();
-    const [rows] = await db.promise().query("SELECT * FROM bar_edit_requests WHERE id = ?", [id]);
+    const [rows] = await db.promise().query("SELECT *, DATE_FORMAT(date, '%Y-%m-%d') AS date_str FROM bar_edit_requests WHERE id = ?", [id]);
     if (rows.length === 0) return res.status(404).json({ message: "Edit request not found" });
     const reqRow = rows[0];
     if (reqRow.status !== "PENDING") {
@@ -380,7 +380,7 @@ router.put("/edit-requests/:id/approve", verifyToken, allowRoles("SUPER_ADMIN", 
 
     const col = reqRow.field === "entree" ? "entree" : "sold";
     const lockCol = reqRow.field === "entree" ? "entree_locked" : "sold_locked";
-    const dateStr = reqRow.date instanceof Date ? reqRow.date.toISOString().split("T")[0] : String(reqRow.date).split("T")[0];
+    const dateStr = reqRow.date_str;
 
     await db
       .promise()
