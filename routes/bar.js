@@ -367,7 +367,7 @@ router.post("/edit-requests", verifyToken, async (req, res) => {
   }
 });
 
-router.put("/edit-requests/:id/approve", verifyToken, allowRoles(["SUPER_ADMIN", "ADMIN"]), async (req, res) => {
+router.put("/edit-requests/:id/approve", verifyToken, allowRoles("SUPER_ADMIN", "ADMIN"), async (req, res) => {
   const { id } = req.params;
   try {
     await ensureBarSchema();
@@ -413,7 +413,7 @@ router.put("/edit-requests/:id/approve", verifyToken, allowRoles(["SUPER_ADMIN",
   }
 });
 
-router.put("/edit-requests/:id/reject", verifyToken, allowRoles(["SUPER_ADMIN", "ADMIN"]), async (req, res) => {
+router.put("/edit-requests/:id/reject", verifyToken, allowRoles("SUPER_ADMIN", "ADMIN"), async (req, res) => {
   const { id } = req.params;
   try {
     await ensureBarSchema();
