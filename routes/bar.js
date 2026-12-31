@@ -357,7 +357,7 @@ router.post("/edit-requests", verifyToken, async (req, res) => {
       .query(
         `INSERT INTO bar_edit_requests (product_id, date, field, old_value, new_value, status, requested_by, username)
          VALUES (?, ?, ?, ?, ?, 'PENDING', ?, ?)`,
-        [product_id, date, field, Number(old_value) || 0, Number(new_value), req.user?.id || null, username]
+        [product_id, date, field, Number(old_value) || 0, Number(new_value), req.user?.userId || req.user?.id || null, username]
       );
 
     res.json({ message: "Edit request submitted", id: result.insertId });
